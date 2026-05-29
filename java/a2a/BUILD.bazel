@@ -1,4 +1,4 @@
-load("@rules_java//java:defs.bzl", "java_binary")
+load("@rules_java//java:defs.bzl", "java_library", "java_test")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -17,6 +17,17 @@ java_library(
         "@maven//:io_helidon_webserver_helidon_webserver_grpc",
         "@maven//:org_jspecify_jspecify",
         "@protobuf//:protobuf_java_util",
+        "@protobuf//java/core",
+    ],
+)
+
+java_test(
+    name = "AllTests",
+    srcs = glob(["src/test/java/**/*.java"]),
+    test_class = "io.github.jtpadilla.a2a.test.A2AAllTests",
+    deps = [
+        ":a2a",
+        "//proto/lf/a2a/v1:a2a_java_proto",
         "@protobuf//java/core",
     ],
 )

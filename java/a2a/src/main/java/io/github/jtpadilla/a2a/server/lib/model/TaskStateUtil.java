@@ -10,7 +10,7 @@ public class TaskStateUtil {
             case TaskState.TASK_STATE_UNSPECIFIED -> false;
             case TaskState.TASK_STATE_SUBMITTED -> false;
             case TaskState.TASK_STATE_WORKING  -> false;
-            case TaskState.TASK_STATE_COMPLETED  -> false;
+            case TaskState.TASK_STATE_COMPLETED  -> true;
             case TaskState.TASK_STATE_FAILED  -> true;
             case TaskState.TASK_STATE_CANCELED  -> true;
             case TaskState.TASK_STATE_INPUT_REQUIRED  -> false;
